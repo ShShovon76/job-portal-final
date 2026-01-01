@@ -1,0 +1,750 @@
+// Company Details Page SCSS
+.company-details-page {
+  background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+  min-height: 100vh;
+
+  // Loading State
+  .loading-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 400px;
+    
+    .spinner-border {
+      width: 3rem;
+      height: 3rem;
+    }
+    
+    p {
+      color: #6c757d;
+      font-size: 1.1rem;
+    }
+  }
+
+  // Hero Section
+  .hero-section {
+    background: linear-gradient(135deg, #ffffff 0%, #f8f9fa 100%);
+    border-bottom: 1px solid #e9ecef;
+    position: relative;
+    overflow: hidden;
+
+    &::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      right: 0;
+      width: 40%;
+      height: 100%;
+      background: radial-gradient(circle at top right, rgba(13, 110, 253, 0.05), transparent 70%);
+      pointer-events: none;
+    }
+
+    .breadcrumb {
+      background: transparent;
+      padding: 0;
+      
+      .breadcrumb-item {
+        a {
+          color: #6c757d;
+          text-decoration: none;
+          transition: color 0.3s ease;
+          
+          &:hover {
+            color: #0d6efd;
+          }
+        }
+        
+        &.active {
+          color: #495057;
+          font-weight: 500;
+        }
+      }
+    }
+
+    .company-header {
+      .company-logo-container {
+        position: relative;
+        
+        .company-logo {
+          width: 120px;
+          height: 120px;
+          border-radius: 12px;
+          object-fit: contain;
+          background: white;
+          padding: 12px;
+          border: 2px solid #e9ecef;
+          box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+          transition: transform 0.3s ease, box-shadow 0.3s ease;
+          
+          &:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 16px rgba(0, 0, 0, 0.12);
+          }
+        }
+      }
+
+      .company-name {
+        font-size: 2.5rem;
+        font-weight: 700;
+        color: #212529;
+        background: linear-gradient(90deg, #212529, #495057);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+      }
+
+      .verified-badge {
+        background: linear-gradient(135deg, #28a745, #20c997);
+        color: white;
+        padding: 4px 12px;
+        border-radius: 20px;
+        font-size: 0.85rem;
+        font-weight: 500;
+        
+        i {
+          font-size: 0.8rem;
+        }
+      }
+
+      .company-meta {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 1rem;
+        color: #6c757d;
+        font-size: 0.95rem;
+        
+        span {
+          display: inline-flex;
+          align-items: center;
+          gap: 6px;
+          
+          i {
+            color: #0d6efd;
+          }
+        }
+      }
+
+      .company-rating {
+        .star-rating {
+          i {
+            font-size: 1.2rem;
+            color: #ffc107;
+            
+            &.half {
+              position: relative;
+              
+              &::before {
+                content: '★';
+                position: absolute;
+                left: 0;
+                width: 50%;
+                overflow: hidden;
+                color: #ffc107;
+              }
+            }
+          }
+        }
+        
+        .rating-value {
+          color: #212529;
+          font-size: 1.3rem;
+        }
+        
+        .review-count {
+          font-size: 0.9rem;
+        }
+      }
+
+      .company-location {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        color: #495057;
+        font-size: 0.95rem;
+        
+        i {
+          color: #dc3545;
+        }
+      }
+
+      .company-actions {
+        .btn {
+          padding: 8px 16px;
+          border-radius: 8px;
+          font-weight: 500;
+          transition: all 0.3s ease;
+          border-width: 2px;
+          
+          &:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+          }
+          
+          &.active {
+            background: #0d6efd;
+            color: white;
+            border-color: #0d6efd;
+          }
+          
+          i {
+            font-size: 0.9rem;
+          }
+        }
+        
+        .btn-primary {
+          background: linear-gradient(135deg, #0d6efd, #0b5ed7);
+          border: none;
+        }
+        
+        .btn-outline-dark {
+          border-color: #6c757d;
+          color: #6c757d;
+          
+          &:hover {
+            background: #6c757d;
+            color: white;
+            border-color: #6c757d;
+          }
+        }
+      }
+    }
+  }
+
+  // Navigation Tabs
+  .navigation-tabs {
+    background: white;
+    border-bottom: 1px solid #e9ecef;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+    
+    .nav-tabs {
+      border: none;
+      padding-top: 4px;
+      
+      .nav-item {
+        .nav-link {
+          border: none;
+          background: transparent;
+          color: #6c757d;
+          font-weight: 500;
+          padding: 1rem 1.5rem;
+          position: relative;
+          transition: all 0.3s ease;
+          
+          i {
+            margin-right: 6px;
+          }
+          
+          .badge {
+            font-size: 0.7rem;
+            padding: 2px 6px;
+          }
+          
+          &:hover {
+            color: #0d6efd;
+            background: rgba(13, 110, 253, 0.05);
+          }
+          
+          &.active {
+            color: #0d6efd;
+            
+            &::after {
+              content: '';
+              position: absolute;
+              bottom: 0;
+              left: 0;
+              right: 0;
+              height: 3px;
+              background: linear-gradient(90deg, #0d6efd, #0b5ed7);
+              border-radius: 3px 3px 0 0;
+            }
+          }
+        }
+      }
+    }
+  }
+
+  // Tab Content Section
+  .tab-content-section {
+    background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+    min-height: 600px;
+    
+    .company-info-card {
+      border: none;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+      background: white;
+      overflow: hidden;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      
+      &:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 6px 16px rgba(0, 0, 0, 0.12);
+      }
+      
+      .card-header {
+        background: linear-gradient(90deg, #f8f9fa, #e9ecef);
+        border-bottom: 1px solid #dee2e6;
+        padding: 1rem 1.5rem;
+        
+        h5 {
+          margin: 0;
+          color: #212529;
+          font-weight: 600;
+          
+          i {
+            color: #0d6efd;
+          }
+        }
+      }
+      
+      .card-body {
+        padding: 1.5rem;
+      }
+    }
+
+    // About Section
+    .company-description {
+      line-height: 1.8;
+      color: #495057;
+      font-size: 1.05rem;
+    }
+
+    .info-item {
+      display: flex;
+      align-items: center;
+      padding: 12px 0;
+      border-bottom: 1px solid #f8f9fa;
+      
+      i {
+        font-size: 1.5rem;
+        color: #0d6efd;
+        margin-right: 1rem;
+        min-width: 24px;
+      }
+      
+      .label {
+        font-size: 0.85rem;
+        color: #6c757d;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+      }
+      
+      .value {
+        font-weight: 500;
+        color: #212529;
+        margin-top: 2px;
+      }
+    }
+
+    // Rating Summary
+    .rating-summary {
+      .average-rating {
+        .rating-number {
+          font-size: 3.5rem;
+          font-weight: 700;
+          color: #212529;
+          line-height: 1;
+        }
+        
+        .star-rating {
+          i {
+            font-size: 1.5rem;
+            color: #ffc107;
+          }
+        }
+        
+        .review-count {
+          color: #6c757d;
+          font-size: 0.9rem;
+        }
+      }
+      
+      .rating-bars {
+        .rating-bar-item {
+          display: flex;
+          align-items: center;
+          margin-bottom: 12px;
+          
+          .stars {
+            width: 80px;
+            color: #dee2e6;
+            font-size: 0.9rem;
+          }
+          
+          .bar {
+            flex: 1;
+            height: 8px;
+            background: #e9ecef;
+            border-radius: 4px;
+            overflow: hidden;
+            margin: 0 12px;
+            
+            .fill {
+              height: 100%;
+              background: linear-gradient(90deg, #ffc107, #fd7e14);
+              border-radius: 4px;
+            }
+          }
+          
+          .percentage {
+            width: 40px;
+            text-align: right;
+            font-size: 0.9rem;
+            color: #495057;
+            font-weight: 500;
+          }
+        }
+      }
+    }
+
+    // Jobs List
+    .jobs-list {
+      .job-card {
+        background: #f8f9fa;
+        border-radius: 8px;
+        padding: 1rem;
+        border-left: 4px solid #0d6efd;
+        transition: all 0.3s ease;
+        
+        &:hover {
+          background: white;
+          transform: translateX(4px);
+          box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+        
+        .job-title {
+          a {
+            color: #212529;
+            transition: color 0.3s ease;
+            
+            &:hover {
+              color: #0d6efd;
+            }
+          }
+        }
+        
+        .job-meta {
+          .badge {
+            padding: 4px 8px;
+            font-size: 0.8rem;
+            font-weight: 500;
+            
+            i {
+              font-size: 0.7rem;
+            }
+          }
+        }
+        
+        .salary {
+          color: #28a745;
+          font-weight: 600;
+          font-size: 1.1rem;
+        }
+      }
+    }
+
+    // Contact Info
+    .contact-info {
+      .contact-item {
+        display: flex;
+        align-items: flex-start;
+        padding: 10px 0;
+        
+        i {
+          font-size: 1.2rem;
+          color: #0d6efd;
+          margin-right: 1rem;
+          min-width: 24px;
+        }
+        
+        .label {
+          font-size: 0.85rem;
+          color: #6c757d;
+          text-transform: uppercase;
+          letter-spacing: 0.5px;
+        }
+        
+        .value {
+          color: #212529;
+          font-weight: 500;
+          text-decoration: none;
+          transition: color 0.3s ease;
+          
+          &:hover {
+            color: #0d6efd;
+          }
+        }
+      }
+    }
+
+    // Social Links
+    .social-links {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      
+      .social-link {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 44px;
+        height: 44px;
+        border-radius: 50%;
+        background: #f8f9fa;
+        color: #6c757d;
+        font-size: 1.2rem;
+        transition: all 0.3s ease;
+        
+        i {
+          transition: transform 0.3s ease;
+        }
+        
+        &:hover {
+          transform: translateY(-2px);
+          box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+          
+          i {
+            transform: scale(1.2);
+          }
+          
+          &.text-linkedin {
+            background: #0a66c2;
+            color: white;
+          }
+          
+          &.text-facebook {
+            background: #1877f2;
+            color: white;
+          }
+          
+          &.text-twitter {
+            background: #1da1f2;
+            color: white;
+          }
+          
+          &.text-instagram {
+            background: linear-gradient(45deg, #405de6, #5851db, #833ab4, #c13584, #e1306c, #fd1d1d);
+            color: white;
+          }
+        }
+      }
+    }
+
+    // Similar Companies
+    .similar-companies {
+      .similar-company-card {
+        padding: 12px;
+        border-radius: 8px;
+        background: #f8f9fa;
+        border: 1px solid transparent;
+        transition: all 0.3s ease;
+        
+        &:hover {
+          background: white;
+          border-color: #0d6efd;
+          transform: translateX(4px);
+        }
+        
+        .company-logo {
+          img {
+            width: 48px;
+            height: 48px;
+            border-radius: 8px;
+            object-fit: cover;
+            background: white;
+            padding: 4px;
+            border: 1px solid #dee2e6;
+          }
+        }
+        
+        .company-name {
+          a {
+            color: #212529;
+            transition: color 0.3s ease;
+            
+            &:hover {
+              color: #0d6efd;
+            }
+          }
+        }
+      }
+    }
+
+    // Jobs Table
+    .jobs-table {
+      .table {
+        thead {
+          th {
+            border-top: none;
+            border-bottom: 2px solid #dee2e6;
+            color: #495057;
+            font-weight: 600;
+            padding: 1rem;
+            background: #f8f9fa;
+          }
+        }
+        
+        tbody {
+          tr {
+            transition: background-color 0.3s ease;
+            
+            &:hover {
+              background-color: rgba(13, 110, 253, 0.05);
+            }
+            
+            td {
+              padding: 1rem;
+              vertical-align: middle;
+              
+              a {
+                color: #212529;
+                transition: color 0.3s ease;
+                
+                &:hover {
+                  color: #0d6efd;
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+
+    // Reviews Tab
+    .reviews-list {
+      .review-card {
+        background: white;
+        border: 1px solid #e9ecef;
+        border-radius: 12px;
+        padding: 1.5rem;
+        transition: box-shadow 0.3s ease;
+        
+        &:hover {
+          box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1);
+        }
+        
+        .review-header {
+          .reviewer-avatar {
+            width: 48px;
+            height: 48px;
+            background: linear-gradient(135deg, #0d6efd, #0b5ed7);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+            font-size: 1.1rem;
+          }
+          
+          .reviewer-name {
+            color: #212529;
+            font-weight: 600;
+          }
+          
+          .review-rating {
+            .star-rating {
+              i {
+                font-size: 1.1rem;
+                color: #ffc107;
+              }
+            }
+          }
+        }
+        
+        .review-title {
+          color: #212529;
+          font-weight: 600;
+          font-size: 1.1rem;
+        }
+        
+        .review-content {
+          color: #495057;
+          line-height: 1.6;
+          margin-bottom: 0;
+        }
+      }
+    }
+  }
+}
+
+// Company Not Found
+.container {
+  .text-center {
+    .display-1 {
+      opacity: 0.5;
+    }
+    
+    h2 {
+      color: #495057;
+      font-weight: 700;
+    }
+    
+    p {
+      font-size: 1.1rem;
+    }
+    
+    .btn-primary {
+      padding: 0.75rem 2rem;
+      font-weight: 500;
+      border-radius: 8px;
+      background: linear-gradient(135deg, #0d6efd, #0b5ed7);
+      border: none;
+      transition: all 0.3s ease;
+      
+      &:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 4px 12px rgba(13, 110, 253, 0.3);
+      }
+    }
+  }
+}
+
+// Responsive Adjustments
+@media (max-width: 768px) {
+  .company-details-page {
+    .hero-section {
+      .company-header {
+        .company-name {
+          font-size: 1.8rem;
+        }
+        
+        .company-logo {
+          width: 80px;
+          height: 80px;
+        }
+      }
+    }
+    
+    .navigation-tabs {
+      .nav-tabs {
+        .nav-item {
+          .nav-link {
+            padding: 0.75rem 1rem;
+            font-size: 0.9rem;
+          }
+        }
+      }
+    }
+  }
+}
+
+// Animation for loading
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.company-details-page > * {
+  animation: fadeIn 0.5s ease-out;
+}

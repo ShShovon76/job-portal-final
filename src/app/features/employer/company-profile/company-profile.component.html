@@ -1,0 +1,395 @@
+<!-- features/employer/company-profile/company-profile.component.html -->
+<div class="container-fluid company-profile-container">
+  <!-- Hidden File Inputs -->
+  <input #logoInput type="file" accept="image/*" style="display: none" (change)="onLogoSelected($event)">
+  <input #coverInput type="file" accept="image/*" style="display: none" (change)="onCoverSelected($event)">
+
+  <!-- Loading State -->
+  <div *ngIf="loading" class="row">
+    <div class="col-12">
+      <div class="card">
+        <div class="card-body text-center py-5">
+          <div class="spinner-border text-primary mb-3" role="status">
+            <span class="visually-hidden">Loading...</span>
+          </div>
+          <p class="text-muted mb-0">Loading company profile...</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- No Company State -->
+  <div *ngIf="!loading && !company" class="row">
+    <div class="col-12">
+      <div class="card">
+        <div class="card-body text-center py-5">
+          <div class="mb-4">
+            <i class="fas fa-building text-muted fa-4x"></i>
+          </div>
+          <h4 class="mb-3">No Company Found</h4>
+          <p class="text-muted mb-4">You haven't created a company profile yet.</p>
+          <button routerLink="/employer/company-profile/edit" class="btn btn-primary">
+            <i class="fas fa-plus me-2"></i> Create Company Profile
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Company Profile -->
+  <div *ngIf="!loading && company" class="row">
+    <!-- Header Section -->
+    <div class="col-12 mb-4">
+      <div class="d-flex flex-column flex-md-row justify-content-between align-items-start align-items-md-center">
+        <div class="mb-3 mb-md-0">
+          <h1 class="h2 mb-2 text-dark">{{company.name}}</h1>
+          <div class="d-flex align-items-center flex-wrap">
+            <span class="badge bg-secondary me-2 mb-1">
+              <i class="fas {{getIndustryIcon(company.industry)}} me-1"></i>
+              {{company.industry}}
+            </span>
+            <span *ngIf="company.verified" class="badge bg-success me-2 mb-1">
+              <i class="fas fa-check-circle me-1"></i> Verified
+            </span>
+            <span class="text-muted me-2 mb-1">
+              <i class="fas fa-star text-warning me-1"></i>
+              {{stats.averageRating.toFixed(1) || 'N/A'}} ({{reviews.length}} reviews)
+            </span>
+          </div>
+        </div>
+        <div class="d-flex gap-2">
+          <button (click)="editProfile()" class="btn btn-primary">
+            <i class="fas fa-edit me-2"></i> Edit Profile
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="col-lg-8">
+      <!-- Company Details Card -->
+      <div class="card mb-4">
+        <div class="card-header bg-light d-flex justify-content-between align-items-center">
+          <h5 class="card-title mb-0">Company Details</h5>
+          <div class="d-flex gap-2">
+            <button class="btn btn-sm btn-outline-primary" (click)="triggerLogoUpload()" [disabled]="uploadingLogo">
+              <i class="fas fa-upload me-1"></i>
+              <span *ngIf="!uploadingLogo">Upload Logo</span>
+              <span *ngIf="uploadingLogo" class="spinner-border spinner-border-sm me-1"></span>
+              <span *ngIf="uploadingLogo">Uploading...</span>
+            </button>
+            <button class="btn btn-sm btn-outline-secondary" (click)="triggerCoverUpload()" [disabled]="uploadingCover">
+              <i class="fas fa-image me-1"></i>
+              <span *ngIf="!uploadingCover">Upload Cover</span>
+              <span *ngIf="uploadingCover" class="spinner-border spinner-border-sm me-1"></span>
+              <span *ngIf="uploadingCover">Uploading...</span>
+            </button>
+          </div>
+        </div>
+        <div class="card-body">
+          <div class="row">
+            <!-- Company Logo & Cover -->
+            <div class="col-12 mb-4">
+              <div class="company-cover-container">
+                <!-- Cover Image with Actions -->
+                <div class="company-cover" 
+                     [style.backgroundImage]="company.coverImageUrl 
+                     ? 'url(http://localhost:8080/uploads/' + company.coverImageUrl + ')' 
+                     : 'url(assets/images/default-cover.jpg)'">
+                  <div class="cover-actions">
+                    <button class="btn btn-sm btn-light" (click)="triggerCoverUpload()" [disabled]="uploadingCover">
+                      <i class="fas fa-camera me-1"></i>
+                      {{uploadingCover ? 'Uploading...' : company.coverImageUrl ? 'Change' : 'Add'}}
+                    </button>
+                    <button *ngIf="company.coverImageUrl" 
+                            class="btn btn-sm btn-light ms-2" 
+                            (click)="removeCover()"
+                            [disabled]="removingCover">
+                      <i class="fas fa-trash me-1"></i>
+                      {{removingCover ? 'Removing...' : 'Remove'}}
+                    </button>
+                  </div>
+                </div>
+                
+                <!-- Logo with Actions -->
+                <div class="company-logo-container">
+                  <div class="company-logo">
+                    <div class="logo-wrapper">
+                      <img *ngIf="company.logoUrl"
+                           [src]="'http://localhost:8080/uploads/' + company.logoUrl"
+                           [alt]="company.name || 'Company Logo'" 
+                           class="img-fluid rounded">
+                      <div *ngIf="!company.logoUrl" class="logo-placeholder">
+                        <i class="fas fa-building fa-3x text-muted"></i>
+                        <small class="mt-2 d-block">No Logo</small>
+                      </div>
+                      
+                      <!-- Logo Action Overlay -->
+                      <div class="logo-actions">
+                        <button class="btn btn-sm btn-primary" 
+                                (click)="triggerLogoUpload()" 
+                                [disabled]="uploadingLogo">
+                          <i class="fas fa-upload"></i>
+                        </button>
+                        <button *ngIf="company.logoUrl" 
+                                class="btn btn-sm btn-danger mt-2" 
+                                (click)="removeLogo()"
+                                [disabled]="removingLogo">
+                          <i class="fas fa-trash"></i>
+                        </button>
+                      </div>
+                      
+                      <!-- Uploading Overlay -->
+                      <div *ngIf="uploadingLogo" class="uploading-overlay">
+                        <div class="spinner-border spinner-border-sm text-white" role="status">
+                          <span class="visually-hidden">Uploading...</span>
+                        </div>
+                        <small class="mt-2 text-white">Uploading...</small>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- About Section -->
+            <div class="col-12 mb-4">
+              <h6 class="text-muted mb-2">About</h6>
+              <p class="mb-0" *ngIf="company.about">{{company.about}}</p>
+              <p class="text-muted mb-0" *ngIf="!company.about">No description provided.</p>
+            </div>
+
+            <!-- Company Info Grid -->
+            <div class="col-md-6">
+              <div class="info-item mb-3">
+                <i class="fas fa-users text-primary me-2"></i>
+                <span class="text-muted me-2">Company Size:</span>
+                <strong>{{getCompanySizeLabel(company.companySize)}}</strong>
+              </div>
+
+              <div class="info-item mb-3">
+                <i class="fas fa-calendar-alt text-primary me-2"></i>
+                <span class="text-muted me-2">Founded:</span>
+                <strong>{{company.foundedYear || 'Not specified'}}</strong>
+              </div>
+
+              <div class="info-item mb-3">
+                <i class="fas fa-globe text-primary me-2"></i>
+                <span class="text-muted me-2">Website:</span>
+                <a *ngIf="company.website" 
+                   [href]="formatWebsite(company.website)" 
+                   target="_blank"
+                   class="text-decoration-none">
+                  {{company.website}}
+                </a>
+                <span *ngIf="!company.website" class="text-muted">Not specified</span>
+              </div>
+            </div>
+
+            <div class="col-md-6">
+              <div class="info-item mb-3">
+                <i class="fas fa-envelope text-primary me-2"></i>
+                <span class="text-muted me-2">Email:</span>
+                <a *ngIf="company.email" 
+                   [href]="'mailto:' + company.email" 
+                   class="text-decoration-none">
+                  {{company.email}}
+                </a>
+                <span *ngIf="!company.email" class="text-muted">Not specified</span>
+              </div>
+
+              <div class="info-item mb-3">
+                <i class="fas fa-phone text-primary me-2"></i>
+                <span class="text-muted me-2">Phone:</span>
+                <strong>{{company.phone || 'Not specified'}}</strong>
+              </div>
+
+              <div class="info-item mb-3">
+                <i class="fas fa-map-marker-alt text-primary me-2"></i>
+                <span class="text-muted me-2">Location:</span>
+                <strong>{{company.address || 'Not specified'}}</strong>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Company Stats Card -->
+      <div class="card mb-4">
+        <div class="card-header bg-light">
+          <h5 class="card-title mb-0">Company Statistics</h5>
+        </div>
+        <div class="card-body">
+          <div class="row text-center">
+            <div class="col-md-4 mb-3">
+              <div class="stat-box">
+                <div class="stat-value">{{stats.totalJobs}}</div>
+                <div class="stat-label">Total Jobs Posted</div>
+              </div>
+            </div>
+            <div class="col-md-4 mb-3">
+              <div class="stat-box">
+                <div class="stat-value">{{stats.activeJobs}}</div>
+                <div class="stat-label">Active Jobs</div>
+              </div>
+            </div>
+            <div class="col-md-4 mb-3">
+              <div class="stat-box">
+                <div class="stat-value">{{stats.totalApplications}}</div>
+                <div class="stat-label">Total Applications</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Reviews Section -->
+      <div class="card">
+        <div class="card-header bg-light d-flex justify-content-between align-items-center">
+          <h5 class="card-title mb-0">Recent Reviews</h5>
+          <span class="badge bg-primary">{{reviews.length}} total reviews</span>
+        </div>
+        <div class="card-body">
+          <!-- Loading Reviews -->
+          <div *ngIf="loadingReviews" class="text-center py-3">
+            <div class="spinner-border spinner-border-sm text-primary" role="status">
+              <span class="visually-hidden">Loading...</span>
+            </div>
+            <p class="text-muted mt-2 mb-0">Loading reviews...</p>
+          </div>
+
+          <!-- No Reviews -->
+          <div *ngIf="!loadingReviews && reviews.length === 0" class="text-center py-4">
+            <i class="fas fa-comments text-muted fa-3x mb-3"></i>
+            <h6 class="text-muted">No reviews yet</h6>
+            <p class="text-muted small">Be the first to review this company.</p>
+          </div>
+
+          <!-- Reviews List -->
+          <div *ngIf="!loadingReviews && reviews.length > 0">
+            <div *ngFor="let review of reviews" class="review-item mb-4 pb-4 border-bottom">
+              <div class="d-flex justify-content-between align-items-start mb-2">
+                <div>
+                  <h6 class="mb-1">{{review.title}}</h6>
+                  <div class="rating-stars mb-1">
+                    <span *ngFor="let star of [1,2,3,4,5]">
+                      <i *ngIf="star <= review.rating" class="fas fa-star text-warning"></i>
+                      <i *ngIf="star > review.rating" class="far fa-star text-warning"></i>
+                    </span>
+                  </div>
+                </div>
+                <small class="text-muted">{{review.createdAt | date:'medium'}}</small>
+              </div>
+              <p class="mb-2">{{review.comment}}</p>
+              <div class="text-muted small">
+                Reviewed by: <strong>User #{{review.reviewerId}}</strong>
+              </div>
+            </div>
+
+            <div class="text-center mt-3">
+              <button routerLink="/employer/company-reviews" class="btn btn-outline-primary">
+                <i class="fas fa-list me-2"></i> View All Reviews
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Sidebar -->
+    <div class="col-lg-4">
+      <!-- Rating Breakdown Card -->
+      <div class="card mb-4">
+        <div class="card-header bg-light">
+          <h5 class="card-title mb-0">Rating Breakdown</h5>
+        </div>
+        <div class="card-body">
+          <!-- Overall Rating -->
+          <div class="text-center mb-4">
+            <div class="overall-rating mb-2">
+              <span class="display-4 fw-bold">{{stats.averageRating.toFixed(1) || '0.0'}}</span>
+              <span class="text-muted">/5</span>
+            </div>
+            <div class="rating-stars-large mb-2">
+              <span *ngFor="let star of [1,2,3,4,5]">
+                <i *ngIf="star <= getRoundedAverageRating()" 
+                   class="fas fa-star text-warning fa-lg"></i>
+                <i *ngIf="star > getRoundedAverageRating()" 
+                   class="far fa-star text-warning fa-lg"></i>
+              </span>
+            </div>
+            <p class="text-muted small mb-0">{{reviews.length}} reviews</p>
+          </div>
+
+          <!-- Rating Bars -->
+          <div *ngFor="let rating of ratingBreakdown" class="rating-bar-item mb-2">
+            <div class="d-flex justify-content-between align-items-center mb-1">
+              <div>
+                <span class="me-2">{{rating.stars}} star</span>
+                <i *ngFor="let star of [1,2,3,4,5]" class="fas fa-star text-warning"></i>
+              </div>
+              <span class="text-muted">{{rating.count}} ({{rating.percentage}}%)</span>
+            </div>
+            <div class="progress" style="height: 8px;">
+              <div class="progress-bar bg-warning" 
+                   [style.width]="rating.percentage + '%'" 
+                   role="progressbar"
+                   [attr.aria-valuenow]="rating.percentage" 
+                   aria-valuemin="0" 
+                   aria-valuemax="100">
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Social Links Card -->
+      <div class="card mb-4" *ngIf="company.socialLinks && company.socialLinks.length > 0">
+        <div class="card-header bg-light">
+          <h5 class="card-title mb-0">Social Links</h5>
+        </div>
+        <div class="card-body">
+          <div class="social-links">
+            <div *ngFor="let link of company.socialLinks" class="social-link-item mb-2">
+              <a [href]="link.url" 
+                 target="_blank" 
+                 class="text-decoration-none d-flex align-items-center">
+                <i class="fab me-2 fa-lg" 
+                   [class]="getSocialIcon(link.type) + ' ' + getSocialIconClass(link.type)">
+                </i>
+                <span>{{getSocialLabel(link.type)}}</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Quick Actions Card -->
+      <div class="card">
+        <div class="card-header bg-light">
+          <h5 class="card-title mb-0">Quick Actions</h5>
+        </div>
+        <div class="card-body">
+          <div class="list-group list-group-flush">
+            <a routerLink="/employer/post-job" class="list-group-item list-group-item-action">
+              <i class="fas fa-plus text-primary me-2"></i>
+              Post New Job
+            </a>
+            <a routerLink="/employer/manage-jobs" class="list-group-item list-group-item-action">
+              <i class="fas fa-tasks text-success me-2"></i>
+              Manage Jobs
+            </a>
+            <a routerLink="/employer/company-profile/edit" class="list-group-item list-group-item-action">
+              <i class="fas fa-edit text-info me-2"></i>
+              Edit Company Profile
+            </a>
+            <a routerLink="/employer/company-reviews" class="list-group-item list-group-item-action">
+              <i class="fas fa-comments text-warning me-2"></i>
+              View All Reviews
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,94 @@
+// In your component's SCSS
+.dropdown {
+  /* Allow the dropdown to overflow the containers */
+.card-header, 
+.card-body,
+.table-responsive {
+  overflow: visible !important;
+}
+
+/* Ensure the dropdown menu sits on top of everything */
+.dropdown-menu {
+  z-index: 1050; 
+}
+
+  
+  .dropdown-toggle::after {
+    display: inline-block;
+    margin-left: 0.255em;
+    vertical-align: 0.255em;
+    content: "";
+    border-top: 0.3em solid;
+    border-right: 0.3em solid transparent;
+    border-bottom: 0;
+    border-left: 0.3em solid transparent;
+  }
+}
+
+// Ensure table rows don't hide dropdowns
+.table-responsive {
+  overflow: visible !important; /* Allow dropdowns to be seen */
+}
+
+/* If you need scrolling on mobile but visible dropdowns on desktop */
+@media (min-width: 992px) {
+  .table-responsive {
+    overflow: visible !important;
+  }
+}
+
+$card-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.04), 0 4px 6px -2px rgba(0, 0, 0, 0.02);
+$hover-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.08), 0 10px 10px -5px rgba(0, 0, 0, 0.03);
+$border-color: #f1f5f9;
+$glass-bg: rgba(255, 255, 255, 0.8);
+
+.container-fluid {
+  background-color: #f8fafc;
+  min-height: 100vh;
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+}
+
+// Reusable Hover Lift Effect
+.hover-lift {
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+  &:hover {
+    transform: translateY(-5px);
+    box-shadow: $hover-shadow !important;
+  }
+}
+
+// Typography & Headers
+h1.h2 {
+  letter-spacing: -0.025em;
+  color: #1e293b;
+}
+
+.breadcrumb-item {
+  font-size: 0.875rem;
+  a { color: #64748b; &:hover { color: #4f46e5; } }
+  &.active { color: #1e293b; font-weight: 500; }
+}
+
+// Stats Cards Enhancement
+.card {
+  border-radius: 16px;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  
+  &.bg-opacity-10 {
+    backdrop-filter: blur(8px);
+    border: 1px solid rgba(0, 0, 0, 0.02);
+  }
+
+  .rounded-circle {
+    width: 56px;
+    height: 56px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform 0.3s ease;
+  }
+
+  &:hover .rounded-circle {
+    transform: scale(1.1) rotate(5deg);
+  }
+}

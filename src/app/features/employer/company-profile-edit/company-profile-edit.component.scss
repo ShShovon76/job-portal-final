@@ -1,0 +1,14 @@
+.cover-preview img {
+  max-height: 220px;
+  object-fit: cover;
+  width: 100%;
+  border-radius: 8px;
+}
+
+.card {
+  border-radius: 12px;
+}
+
+textarea {
+  resize: vertical;
+}
